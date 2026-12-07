@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340">
+<defs><pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#F4F1EA"/><rect x="1" y="1" width="20" height="20" rx="2" fill="#FFFFFF"/></pattern></defs>
+<rect x="0" y="0" width="440" height="340" rx="28" fill="#2A4BF2"/>
+<rect x="30" y="60" width="380" height="110" fill="url(#tile)"/>
+<rect x="30" y="20" width="160" height="48" rx="6" fill="#FFD43B"/><rect x="250" y="20" width="160" height="48" rx="6" fill="#FFD43B"/>
+<line x1="110" y1="26" x2="110" y2="62" stroke="#111326" stroke-width="3"/><line x1="330" y1="26" x2="330" y2="62" stroke="#111326" stroke-width="3"/>
+<line x1="220" y1="0" x2="220" y2="40" stroke="#111326" stroke-width="3"/><path d="M196 58 Q220 30 244 58 Z" fill="#FF4F9A"/><ellipse cx="220" cy="62" rx="10" ry="5" fill="#FFF6C8"/>
+<rect x="60" y="118" width="40" height="42" rx="8" fill="#3DDC97"/><path d="M100 128 q16 4 10 22" stroke="#3DDC97" stroke-width="6" fill="none"/><rect x="72" y="110" width="16" height="10" rx="3" fill="#111326"/>
+<rect x="300" y="128" width="26" height="32" rx="4" fill="#FF7A1A"/><path d="M304 128 q-10-26 6-34 M314 128 q2-30 16-34 M322 128 q10-22 22-20" stroke="#1F9E62" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="20" y="160" width="400" height="16" rx="4" fill="#111326"/>
+<rect x="30" y="176" width="380" height="134" fill="#FF4F9A"/>
+<rect x="160" y="176" width="120" height="134" fill="#111326"/><rect x="172" y="196" width="96" height="70" rx="6" fill="#33364a"/><rect x="180" y="276" width="80" height="6" rx="3" fill="#FFD43B"/>
+<g fill="#E0387F"><rect x="44" y="190" width="104" height="52" rx="6"/><rect x="44" y="250" width="104" height="52" rx="6"/><rect x="292" y="190" width="104" height="52" rx="6"/><rect x="292" y="250" width="104" height="52" rx="6"/></g>
+<g fill="#FFD43B"><rect x="82" y="212" width="28" height="6" rx="3"/><rect x="82" y="272" width="28" height="6" rx="3"/><rect x="330" y="212" width="28" height="6" rx="3"/><rect x="330" y="272" width="28" height="6" rx="3"/></g>
+<rect x="0" y="310" width="440" height="30" fill="#1430b8"/>
+<g fill="#FFD43B"><path d="M392 92 l5 10 11 2 -8 8 2 11 -10-5 -10 5 2-11 -8-8 11-2z"/><path d="M150 96 l3 6 7 1 -5 5 1 7 -6-3 -6 3 1-7 -5-5 7-1z"/></g>
+</svg>
