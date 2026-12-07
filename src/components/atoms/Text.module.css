@@ -1,5 +1,5 @@
 .kicker { font-size: clamp(17px, 1.6vw, 22px); font-weight: 600; margin-bottom: 20px; }
-.big { font-size: clamp(44px, 8.4vw, 124px); }
+.big { font-size: clamp(44px, 7vw, 96px); }
 .mid { font-size: clamp(32px, 4.6vw, 64px); }
 .lede { font-size: clamp(19px, 1.9vw, 26px); line-height: 1.4; max-width: 34em; margin-top: 28px; }
 .tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2.2vw, 30px); margin-top: 10px; }
