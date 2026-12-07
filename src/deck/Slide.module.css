@@ -1,0 +1,7 @@
+.slide {
+  flex: 0 0 100%; height: 100%; scroll-snap-align: start; position: relative;
+  overflow: hidden auto; display: grid; padding: 88px var(--gutter) 104px;
+  background: var(--slide-bg);
+}
+.dark { color: var(--white); }
+.inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: auto; }

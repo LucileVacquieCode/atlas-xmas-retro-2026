@@ -1,0 +1,42 @@
+/* VOICE occasion: a playful end-of-year party piece for a web team
+   IDEA a music-streaming "Wrapped" story: full-screen cards, tapped through one at a time
+   COLOUR cobalt, hot pink, sunflower, tangerine, mint, paper; ink for text on the bright fields
+   TYPE Unbounded (display) + Inter (text)
+   Component styles live next to each component as CSS Modules; this file holds
+   only the design tokens, the reset and the shared "reveal" animation. */
+:root {
+  color-scheme: light;
+  --ink: #111326;
+  --paper: #F4F1EA;
+  --cobalt: #1D3BE0;
+  --pink: #FF4F9A;
+  --pink-deep: #D6216F;
+  --sun: #FFD43B;
+  --tang: #FF7A1A;
+  --tang-deep: #C2530A;
+  --mint: #3DDC97;
+  --white: #FBFBF8;
+  --muted-on-dark: #D9DBE8;
+  --subtle-on-dark: #B9BCD0;
+  --rule-on-dark: #33364a;
+  --muted-on-light: #33364a;
+  --font-text: Inter, Arial, sans-serif;
+  --font-display: Unbounded, 'Arial Black', Arial, sans-serif;
+  --gutter: max(6vw, 20px);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--ink); color: var(--ink); font: 17px/1.5 var(--font-text); overflow: hidden; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Reveal: anything with .reveal rises in when its slide becomes active.
+   Stagger with the --d custom property (see lib/reveal.ts). */
+[data-slide]:not([data-active]) .reveal { opacity: 0; }
+[data-active] .reveal { animation: reveal-up .7s var(--ease-out) both; animation-delay: var(--d, 0s); }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

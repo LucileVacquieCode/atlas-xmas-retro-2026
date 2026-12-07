@@ -1,0 +1,6 @@
+.card {
+  border-radius: 32px; padding: clamp(28px, 4vw, 48px); min-height: clamp(180px, 30vh, 300px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px; color: var(--ink);
+}
+.label { font-weight: 700; font-size: 17px; }
+.title { font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; font-size: clamp(56px, 9vw, 140px); }

@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 300px)), 1fr));
+  gap: var(--gap, 20px);
+  margin-top: var(--top, 44px);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--a, 1fr)) minmax(0, var(--b, 1fr));
+  gap: var(--gap, clamp(24px, 4vw, 64px));
+  align-items: center;
+}
+@media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.actions { margin-top: var(--top, 40px); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.cluster { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 32px; }

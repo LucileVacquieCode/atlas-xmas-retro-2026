@@ -1,0 +1,7 @@
+.credits { background: var(--ink); color: var(--white); border-radius: 28px; padding: clamp(24px, 3vw, 36px); margin: 0; }
+.title { font-family: var(--font-display); font-weight: 700; font-size: 18px; padding-bottom: 14px; border-bottom: 2px solid var(--rule-on-dark); }
+.aside { color: var(--subtle-on-dark); font-weight: 400; }
+.row { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #2a2e4a; }
+.row:last-child { border-bottom: 0; }
+.row dt { font-size: 15px; color: var(--subtle-on-dark); font-weight: 600; }
+.row dd { margin: 0; font-weight: 700; font-size: clamp(16px, 1.5vw, 19px); }

@@ -1,0 +1,5 @@
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 6px; padding: 16px var(--gutter) 0; pointer-events: none; }
+.segment { flex: 1; height: 5px; border-radius: 5px; background: rgba(17, 19, 38, .2); overflow: hidden; }
+.fill { display: block; height: 100%; width: 0; background: var(--ink); }
+.light .segment { background: rgba(255, 255, 255, .3); }
+.light .fill { background: var(--white); }

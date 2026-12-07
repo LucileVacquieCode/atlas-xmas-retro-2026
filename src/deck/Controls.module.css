@@ -1,0 +1,17 @@
+.nav { position: fixed; right: var(--gutter); bottom: 24px; z-index: 5; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.nav button {
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--ink); color: var(--white);
+  font: 700 18px/1 var(--font-text); cursor: pointer; display: grid; place-items: center;
+}
+.nav button:hover { background: #2a2e4a; }
+.nav button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.nav button:disabled { opacity: .35; cursor: default; }
+.nav button[aria-pressed=true] { background: var(--white); color: var(--ink); }
+.nav button.off { text-decoration: line-through; opacity: .7; }
+.chip { font-weight: 700; font-size: 15px; background: var(--ink); color: var(--white); padding: 8px 14px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+.track { font-size: 14px; font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: normal; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+@media (max-width: 600px) {
+  .nav { left: 16px; right: 16px; bottom: 16px; }
+  .track { display: none; }
+}
