@@ -1,6 +1,6 @@
 # Atlas Wrapped 2026
 
-Team Atlas's end-of-year retrospective at Code, told as a music-streaming "Wrapped" story: 15 full-screen cards covering the team, the BAU work for TCE, WPP and Grainger, and the two headline projects, TYNY and YT5K.
+Team Atlas's end-of-year retrospective at Code, told as a music-streaming "Wrapped" story: 16 full-screen cards covering the team, the BAU work for TCE, WPP and Grainger, the two headline projects, TYNY and YT5K, and what clients said about them.
 
 Built with React, TypeScript and Vite. The only external request is Google Fonts.
 
@@ -52,7 +52,7 @@ If the repo or its GitHub Pages site is public, the MP3 is public too: use a roy
 
 ```
 src/
-  story.tsx          the 15 cards, in order: all the content lives here
+  story.tsx          the 16 cards, in order: all the content lives here
   config.ts          title, default card duration, soundtrack path
   components/        reusable building blocks: atoms/, molecules/, organisms/ (see below)
   deck/              the story player: navigation, auto-play, progress bar, controls, music
@@ -104,6 +104,7 @@ Components are organised by [atomic design](https://atomicdesign.bradfrost.com/c
 | Component | Use |
 |---|---|
 | `InfoCard` | Dark card with a badge, big title and a line of copy (people, releases) |
+| `QuoteCard` | A client quote, with who said it and a project pill |
 | `RouteCard` | Someone's move to a new city |
 | `HeadlinerCard` | Big colour block for a headline project |
 | `AlbumCover` | Decorative "album art" |

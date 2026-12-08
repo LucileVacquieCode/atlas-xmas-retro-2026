@@ -1,0 +1,7 @@
+.card { margin: 0; background: var(--white); color: var(--ink); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.mark { font-family: var(--font-display); font-weight: 900; font-size: 4.5rem; line-height: .6; height: .45em; }
+.quote { margin: 0; flex: 1; }
+.quote p { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; font-weight: 600; }
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.who { font-size: 1rem; color: var(--muted-on-light); }
+@media (max-width: 600px) { .card { padding: 24px; } }

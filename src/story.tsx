@@ -18,6 +18,7 @@ import {
   Note,
   NumberedList,
   Pill,
+  QuoteCard,
   Ring,
   RoleGrid,
   RouteCard,
@@ -463,6 +464,51 @@ export const slides: SlideConfig[] = [
           ]}
         />
       </Split>
+    ),
+  },
+  {
+    id: "reviews",
+    label: "The reviews are in",
+    theme: "cobalt",
+    duration: 15,
+    content: (
+      <>
+        <Kicker>The reviews are in</Kicker>
+        <Title delay={0.1}>The critics loved it.</Title>
+        <CardGrid minColumn={300}>
+          <QuoteCard
+            project="TYNY"
+            source="Choreograph project manager"
+            delay={0.25}
+          >
+            I was singing praises of your team’s work on the TYNY dashboard to
+            my manager and her interest is piqued at potentially engaging in
+            something similar for our central WPP Media PMO team.
+          </QuoteCard>
+          <QuoteCard
+            project="TYNY"
+            source="Choreograph project manager"
+            delay={0.35}
+          >
+            Shout out to the TYNY team that we haven’t even got into build yet
+            and the team are already impressing our new colleagues that much
+            they are thinking about future collaboration!{" "}
+            <span role="img" aria-label="heart">
+              ❤️
+            </span>{" "}
+            Special design shout out to Gina Manns &amp; Lewis Muggeridge.
+          </QuoteCard>
+          <QuoteCard
+            project="YT5K"
+            projectColour="pink"
+            source="After the first prototype demo"
+            delay={0.45}
+          >
+            Hey Emma, thanks so much to you and the team for that kick off and
+            demo. Super impressed!
+          </QuoteCard>
+        </CardGrid>
+      </>
     ),
   },
   {
