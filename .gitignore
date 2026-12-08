@@ -3,3 +3,6 @@ Thumbs.db
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Music stays on the presenting laptop: licensed tracks must not be published with the site.
+public/assets/*.mp3

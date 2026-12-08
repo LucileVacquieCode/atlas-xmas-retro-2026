@@ -21,15 +21,16 @@ export interface Soundtrack {
  *
  * @param defaultSrc track to try first; if it fails to load, the hook behaves as if there is none
  * @param active whether the story is playing
+ * @param defaultTitle name shown for the default track
  */
-export function useSoundtrack(defaultSrc: string | null, active: boolean): Soundtrack {
+export function useSoundtrack(defaultSrc: string | null, active: boolean, defaultTitle = 'Soundtrack'): Soundtrack {
   const [audio] = useState(() => {
     const a = new Audio();
     a.loop = true;
     a.preload = 'auto';
     return a;
   });
-  const [track, setTrack] = useState<Track | null>(defaultSrc ? { src: defaultSrc, name: 'Soundtrack' } : null);
+  const [track, setTrack] = useState<Track | null>(defaultSrc ? { src: defaultSrc, name: defaultTitle } : null);
   const [muted, setMuted] = useState(false);
   const objectUrl = useRef<string | null>(null);
 

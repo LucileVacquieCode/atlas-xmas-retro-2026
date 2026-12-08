@@ -44,9 +44,13 @@ When adding content: give images `alt` text, keep purely visual symbols (▶, �
 
 ## Adding the soundtrack
 
-Drop an MP3 at `public/assets/soundtrack.mp3`. It fades in when the story plays, fades out on pause and loops. If the file isn't there, the ♪ button lets the presenter choose a track from their own computer instead. To use another path, change `SOUNDTRACK` in `src/config.ts`.
+The soundtrack is "Step Into Christmas" by Elton John. It's a commercially licensed recording, so it is **not** in the repo or on the live site: the presenter loads it on the day.
 
-If the repo or its GitHub Pages site is public, the MP3 is public too: use a royalty-free or properly licensed track.
+**On the day:** open the site, click ♪ and choose the MP3 from your computer. The story starts playing with the music; it fades out on pause and loops. Nothing is uploaded: the file stays on your laptop.
+
+**Rehearsing locally:** put the file at `public/assets/soundtrack.mp3` and run `npm run dev`; it then plays automatically when you press play, shown as "Step Into Christmas · Elton John" (set in `SOUNDTRACK` in `src/config.ts`). MP3s in `public/assets/` are git-ignored, so it can't be committed by accident. On the live site that file doesn't exist, so the ♪ button falls back to asking for a track.
+
+Only commit a music file if it's royalty-free or you have a licence to publish it: anything in the repo is public on the Pages site.
 
 ## How it's built
 

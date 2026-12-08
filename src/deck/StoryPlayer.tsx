@@ -17,16 +17,16 @@ interface StoryPlayerProps {
   /** Seconds per slide in auto-play, unless a slide sets its own `duration`. */
   defaultDuration: number;
   /** Music to try first; if the file is missing the ♪ button asks for one instead. */
-  soundtrack?: string | null;
+  soundtrack?: { src: string; title: string } | null;
 }
 
 /**
  * A full-screen, "Wrapped"-style story: swipeable slides, a progress bar,
  * auto-play, optional music, keyboard and tap navigation.
  */
-export const StoryPlayer = ({ title, slides, defaultDuration, soundtrack: src = null }: StoryPlayerProps) => {
+export const StoryPlayer = ({ title, slides, defaultDuration, soundtrack: track = null }: StoryPlayerProps) => {
   const deck = useDeck(slides.map((s) => s.duration ?? defaultDuration));
-  const soundtrack = useSoundtrack(src, deck.playing);
+  const soundtrack = useSoundtrack(track?.src ?? null, deck.playing, track?.title);
   const { index, count, go, togglePlaying } = deck;
 
   // Only Space among single-character keys: letter shortcuts can be set off by
