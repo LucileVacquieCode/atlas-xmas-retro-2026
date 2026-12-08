@@ -403,6 +403,7 @@ export const slides: SlideConfig[] = [
               "SSR, framework mode",
               "Postgres",
               "Drizzle ORM",
+              "Okta",
             ]}
           />
         </div>
@@ -424,7 +425,7 @@ export const slides: SlideConfig[] = [
     id: "yt5k",
     label: "YT5K",
     theme: "pink",
-    duration: 9,
+    duration: 12,
     content: (
       <Split ratio={[6, 5]}>
         <div>
@@ -434,9 +435,19 @@ export const slides: SlideConfig[] = [
           </Title>
           <Tagline delay={0.18}>YouTube 5K · Atlas feat. Choreograph</Tagline>
           <Body delay={0.26}>
-            A joint release, built side by side with people from Choreograph.
+            Helps decide which YouTube channels are suitable for a brand to
+            advertise on.
           </Body>
-          <TechStack delay={0.34} items={["React Router"]} />
+          <TechStack
+            delay={0.34}
+            items={[
+              "React Router",
+              "Cloud Run",
+              "Postgres 17 · Cloud SQL",
+              "Okta",
+              "Terraform",
+            ]}
+          />
         </div>
         <Credits
           label="YT5K"
