@@ -12,6 +12,6 @@ interface HeadlinerCardProps extends RevealProps {
 export const HeadlinerCard = ({ label, title, colour: bg, delay }: HeadlinerCardProps) => (
   <div {...reveal(delay, styles.card, { background: colour(bg) })}>
     <span className={styles.label}>{label}</span>
-    <b className={styles.title}>{title}</b>
+    <h3 className={styles.title}>{title}</h3>
   </div>
 );

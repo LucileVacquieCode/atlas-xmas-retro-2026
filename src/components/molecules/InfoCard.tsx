@@ -26,7 +26,7 @@ export const InfoCard = ({
 }: InfoCardProps) => (
   <div {...reveal(delay, cx(styles.card, styles[variant]))}>
     <Pill colour={badgeColour}>{badge}</Pill>
-    <span className={styles.title}>{title}</span>
+    <h3 className={styles.title}>{title}</h3>
     {children && <p>{children}</p>}
   </div>
 );

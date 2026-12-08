@@ -18,14 +18,29 @@ npm run preview    # serve the built site
 | Action | How |
 |---|---|
 | Start the story with music | **Press play** on the first card |
-| Play / pause | Space or K, or the ▶ button |
+| Play / pause | Space, or the ▶ button |
 | Next / previous card | → / ←, or tap the right / left of the screen |
 | First / last card | Home / End |
-| Mute / unmute | M, or the ♪ button |
-| Pick a different track | Shift-click ♪ |
+| Mute / unmute | The ♪ button |
+| Pick a different track | Shift-click ♪, or Tab to the "Choose a different track" button after ♪ |
 | Full screen | ⤢ button |
 
 In auto-play each card shows for 5.5 seconds (`DEFAULT_DURATION` in `src/config.ts`). Busier cards set their own `duration` (in seconds) in `src/story.tsx`.
+
+## Accessibility
+
+Checked with axe-core (WCAG 2.2 AA plus best practices) on every card, at desktop and phone sizes, with no violations. Beyond the automated checks:
+
+- Only the current card is exposed: the others are `inert`, so screen readers and the Tab key stay on what's on screen. Card changes are announced ("Card 2 of 15: The line-up"), except during auto-play.
+- Focus never gets lost: buttons that move to another card hand focus to that card, and ← / → stay focusable at either end (`aria-disabled`).
+- Colour contrast: every piece of text meets WCAG AA (lowest is 4.1:1, on the 100px stat numbers, where 3:1 is needed). Use the `-deep` palette colours (`pink-deep`, `tang-deep`) for pink or orange on paper.
+- Text sizes are in `rem`, so they follow the visitor's browser text-size setting, and nothing is smaller than 16px. Fluid sizes (`clamp()`) keep their maximum within 2.5× their minimum, so zooming can always double them (WCAG 1.4.4).
+- Everything fits without sideways scrolling at 400% zoom (a 320px-wide screen).
+- A two-tone focus ring (`--focus-ring`) shows on every slide colour.
+- `prefers-reduced-motion` turns off every animation and smooth scrolling.
+- No single-letter shortcuts (WCAG 2.1.4): every shortcut also has a button.
+
+When adding content: give images `alt` text, keep purely visual symbols (▶, ♪, →) out of what screen readers read (`aria-hidden`, or a `label` prop), and use the `sr-only` class for text that only screen readers need.
 
 ## Adding the soundtrack
 

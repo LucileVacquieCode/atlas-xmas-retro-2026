@@ -10,6 +10,8 @@ export interface Bar {
 
 interface BarChartProps extends RevealProps {
   bars: Bar[];
+  /** Accessible name of the chart, e.g. "BAU tracks per client". */
+  label: string;
   /** Value of a full-width bar. Defaults to the largest value. */
   max?: number;
   /** When the first bar starts growing, in seconds. */
@@ -19,14 +21,14 @@ interface BarChartProps extends RevealProps {
 }
 
 /** Horizontal bar chart whose bars grow in when the slide appears. */
-export const BarChart = ({ bars, max, delay, barDelay = 0.3, barStep = 0.15 }: BarChartProps) => {
+export const BarChart = ({ bars, label, max, delay, barDelay = 0.3, barStep = 0.15 }: BarChartProps) => {
   const top = max ?? Math.max(...bars.map((b) => b.value));
   return (
-    <div {...reveal(delay, styles.chart)}>
+    <ul {...reveal(delay, styles.chart)} role="list" aria-label={label}>
       {bars.map((b, i) => (
-        <div key={b.label} className={styles.row}>
+        <li key={b.label} className={styles.row}>
           <span className={styles.label}>{b.label}</span>
-          <div className={styles.track}>
+          <div className={styles.track} aria-hidden="true">
             <div
               className={styles.fill}
               style={{
@@ -36,9 +38,12 @@ export const BarChart = ({ bars, max, delay, barDelay = 0.3, barStep = 0.15 }: B
               }}
             />
           </div>
-          <span className={styles.value}>{b.value}</span>
-        </div>
+          <span className={styles.value}>
+            <span className="sr-only">: </span>
+            {b.value}
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

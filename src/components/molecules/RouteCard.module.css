@@ -1,7 +1,10 @@
 .card { background: var(--white); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
-.name { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); }
-.to { display: flex; align-items: center; gap: 16px; }
+.name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
+.to { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .pin { width: 56px; height: 56px; flex: none; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; }
 .pin::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--white); }
-.city { font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 4.6vw, 64px); line-height: 1; }
+.city { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1; }
 .card p { color: var(--muted-on-light); }
+
+/* Rendered as <h3>: undo the global heading styles. */
+.name { margin: 0; letter-spacing: normal; text-wrap: wrap; line-height: 1.5; }

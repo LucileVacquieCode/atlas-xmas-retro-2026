@@ -7,11 +7,15 @@ interface DeckButtonProps extends RevealProps {
   children: ReactNode;
 }
 
-/** Jumps past the intro and starts auto-play. */
-export const StartButton = ({ children }: { children: ReactNode }) => {
+/**
+ * Jumps past the intro and starts auto-play.
+ * Pass `label` when the visible text includes symbols ("▶ Press play" → "Press play").
+ */
+export const StartButton = ({ children, label }: { children: ReactNode; label?: string }) => {
   const { go, setPlaying } = useDeckControls();
   return (
     <Button
+      aria-label={label}
       onClick={() => {
         go(1);
         setPlaying(true);

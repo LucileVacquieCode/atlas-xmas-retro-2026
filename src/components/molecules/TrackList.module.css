@@ -2,7 +2,7 @@
 .list li {
   counter-increment: t; break-inside: avoid; display: flex; gap: 18px; align-items: baseline;
   padding: 10px 0; border-bottom: 2px solid rgba(17, 19, 38, .25);
-  font-size: clamp(17px, 1.5vw, 20px); font-weight: 600;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 600;
 }
 .list li::before { content: counter(t); font-family: var(--font-display); font-weight: 700; width: 2ch; flex: none; text-align: right; }
-.list small { font-weight: 400; font-size: 15px; margin-left: auto; padding-left: 12px; white-space: nowrap; }
+.list small { font-weight: 400; font-size: 1rem; margin-left: auto; padding-left: 12px; text-align: right; }

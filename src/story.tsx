@@ -61,7 +61,7 @@ export const slides: SlideConfig[] = [
     content: (
       <>
         <Kicker>Code</Kicker>
-        <Title as="h1" size="big" delay={0.1}>
+        <Title size="big" delay={0.1}>
           Atlas
           <br />
           Wrapped{" "}
@@ -74,7 +74,7 @@ export const slides: SlideConfig[] = [
           kitchen.
         </Lede>
         <Actions delay={0.4}>
-          <StartButton>▶ Press play</StartButton>
+          <StartButton label="Press play">▶ Press play</StartButton>
           <Hint>or tap → to go at your own pace</Hint>
         </Actions>
       </>
@@ -335,11 +335,12 @@ export const slides: SlideConfig[] = [
           TCE topped the charts with 13 of our 19 BAU tracks.
         </Title>
         <BarChart
+          label="BAU tracks per client"
           delay={0.2}
           bars={[
             { label: "TCE", value: 13, colour: "cobalt" },
-            { label: "WPP", value: 4, colour: "pink" },
-            { label: "Grainger", value: 2, colour: "tang" },
+            { label: "WPP", value: 4, colour: "pink-deep" },
+            { label: "Grainger", value: 2, colour: "tang-deep" },
           ]}
         />
         <Note delay={0.7}>
@@ -406,7 +407,7 @@ export const slides: SlideConfig[] = [
           />
         </div>
         <Credits
-          label="TYNY credits"
+          label="TYNY"
           delay={0.3}
           credits={[
             { role: "Project manager", people: ["Emma"] },
@@ -438,7 +439,7 @@ export const slides: SlideConfig[] = [
           <TechStack delay={0.34} items={["React Router"]} />
         </div>
         <Credits
-          label="YT5K credits"
+          label="YT5K"
           aside="from Code"
           delay={0.3}
           credits={[
@@ -482,9 +483,11 @@ export const slides: SlideConfig[] = [
               term: "On the move",
               detail: (
                 <>
-                  Charlie → Leeds
+                  Charlie <span aria-hidden="true">→</span>
+                  <span className="sr-only">to</span> Leeds
                   <br />
-                  Martin → Cambridge
+                  Martin <span aria-hidden="true">→</span>
+                  <span className="sr-only">to</span> Cambridge
                 </>
               ),
             },

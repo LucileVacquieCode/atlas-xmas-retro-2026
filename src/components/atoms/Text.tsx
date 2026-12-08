@@ -18,7 +18,7 @@ export type TitleSize = 'big' | 'mid';
 interface TitleProps extends TextProps {
   /** `big` for single-word headlines, `mid` for sentence headlines. */
   size?: TitleSize;
-  /** Heading level; use `h1` once, on the first slide. */
+  /** Heading level. The player already renders the page's `h1`. */
   as?: 'h1' | 'h2';
 }
 

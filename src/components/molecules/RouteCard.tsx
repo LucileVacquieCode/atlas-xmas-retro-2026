@@ -14,7 +14,7 @@ export interface RouteCardProps extends RevealProps {
 /** Someone's move to a new city, with a map pin. */
 export const RouteCard = ({ name, city, pinColour = 'cobalt', children, delay }: RouteCardProps) => (
   <div {...reveal(delay, styles.card)}>
-    <span className={styles.name}>{name}</span>
+    <h3 className={styles.name}>{name}</h3>
     <div className={styles.to}>
       <span className={styles.pin} style={{ background: colour(pinColour) }} />
       <span className={styles.city}>{city}</span>

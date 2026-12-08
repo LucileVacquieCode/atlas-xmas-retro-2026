@@ -1,4 +1,4 @@
 .cover { aspect-ratio: 1; border-radius: 24px; background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 28px; }
 .shape { position: absolute; border-radius: 50%; aspect-ratio: 1; }
-.title { position: relative; font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; font-size: clamp(48px, 7vw, 110px); }
+.title { position: relative; font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; font-size: clamp(3rem, 7vw, 6.875rem); }
 @media (max-width: 800px) { .cover { max-width: 260px; } }

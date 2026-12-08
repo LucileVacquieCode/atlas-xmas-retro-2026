@@ -24,12 +24,26 @@
   --font-display: Unbounded, 'Arial Black', Arial, sans-serif;
   --gutter: max(6vw, 20px);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
+  /* Two-tone focus ring: visible on every slide colour and on ink controls. */
+  --focus-ring: 0 0 0 3px var(--white), 0 0 0 6px var(--ink);
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body, #root { height: 100%; margin: 0; }
-body { background: var(--ink); color: var(--ink); font: 17px/1.5 var(--font-text); overflow: hidden; }
+body { background: var(--ink); color: var(--ink); font: 1.0625rem/1.5 var(--font-text); overflow: hidden; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; margin: 0; text-wrap: balance; }
 p { margin: 0; }
+/* At high zoom or on small phones, words too long for their box wrap instead of spilling out. */
+@media (max-width: 420px) { body { overflow-wrap: break-word; } h1, h2, h3, dd { hyphens: auto; } }
+
+/* Keyboard focus. The transparent outline becomes visible in Windows high-contrast
+   mode, where box-shadows are dropped. */
+:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+
+/* Hidden visually, still read by screen readers. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 
 /* Reveal: anything with .reveal rises in when its slide becomes active.
    Stagger with the --d custom property (see lib/reveal.ts). */

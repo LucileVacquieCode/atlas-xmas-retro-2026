@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent } from 'react';
 import { isDarkTheme } from '../lib/theme';
 import { Controls } from './Controls';
 import { DeckContext } from './DeckContext';
@@ -29,17 +29,27 @@ export const StoryPlayer = ({ title, slides, defaultDuration, soundtrack: src = 
   const soundtrack = useSoundtrack(src, deck.playing);
   const { index, count, go, togglePlaying } = deck;
 
+  // Only Space among single-character keys: letter shortcuts can be set off by
+  // speech-input software (WCAG 2.1.4). Every shortcut also has a button.
   useKeyboardShortcuts({
     ' ': togglePlaying,
-    k: togglePlaying,
     ArrowRight: () => go(index + 1),
     PageDown: () => go(index + 1),
     ArrowLeft: () => go(index - 1),
     PageUp: () => go(index - 1),
     Home: () => go(0),
     End: () => go(count - 1),
-    ...(soundtrack.hasTrack && { m: soundtrack.toggleMuted }),
   });
+
+  // When the card changes under the keyboard focus (e.g. "Press play" moves to card 2),
+  // the old card turns inert and focus would fall back to the page. Keep it on the new card.
+  const slideRefs = useRef<Array<HTMLElement | null>>([]);
+  useLayoutEffect(() => {
+    const current = slideRefs.current[index];
+    const focused = document.activeElement;
+    const lostInDeck = focused && deck.deckRef.current?.contains(focused) && !current?.contains(focused);
+    if (current && lostInDeck) current.focus({ preventScroll: true });
+  }, [index, deck.deckRef]);
 
   // Tap the left 30% of the screen to go back, anywhere else to go forward.
   const onTap = (e: MouseEvent<HTMLElement>) => {
@@ -62,13 +72,23 @@ export const StoryPlayer = ({ title, slides, defaultDuration, soundtrack: src = 
         aria-label={`${title}, a story in ${count} cards`}
         onClick={onTap}
       >
+        <h1 className="sr-only">{title}</h1>
         {slides.map((s, i) => (
-          <Slide key={s.id} label={s.label} theme={s.theme} decor={s.decor} active={i === index}>
+          <Slide
+            key={s.id}
+            ref={(el) => void (slideRefs.current[i] = el)}
+            label={s.label}
+            position={i + 1}
+            count={count}
+            theme={s.theme}
+            decor={s.decor}
+            active={i === index}
+          >
             {s.content}
           </Slide>
         ))}
       </main>
-      <Controls deck={deck} soundtrack={soundtrack} />
+      <Controls deck={deck} soundtrack={soundtrack} slideLabel={slides[index].label} />
     </DeckContext.Provider>
   );
 };

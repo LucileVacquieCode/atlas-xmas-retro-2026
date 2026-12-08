@@ -13,7 +13,7 @@ interface TrackListProps extends RevealProps {
 
 /** Numbered tracklist in two columns. */
 export const TrackList = ({ tracks, delay }: TrackListProps) => (
-  <ol {...reveal(delay, styles.list)}>
+  <ol {...reveal(delay, styles.list)} role="list">
     {tracks.map((t) => (
       <li key={t.title}>
         {t.title}
