@@ -210,12 +210,12 @@ export const slides: SlideConfig[] = [
           columns={3}
           stats={[
             { value: 3, label: "BAU clients on repeat" },
+            { value: 2, label: "new headline projects", colour: "tang-deep" },
             {
-              value: 20,
-              label: "BAU releases shipped or started",
+              value: 926,
+              label: "releases to production on all projects",
               colour: "pink-deep",
             },
-            { value: 2, label: "headline projects", colour: "tang-deep" },
             { value: 2, label: "new faces in the band" },
             { value: 4, label: "farewells" },
             { value: 2, label: "moves across the country" },
