@@ -38,9 +38,21 @@ import { stagger } from "./lib/reveal";
 // stagger how its pieces rise in. To add a card, add an entry to this array.
 
 const farewells = [
-  { when: "Left in April", name: "AP" },
-  { when: "Left in June", name: "Jack" },
-  { when: "Left in October", name: "Stef" },
+  {
+    when: "Left in April",
+    name: "AP",
+    note: "Dev lead by day, top DJ by night.",
+  },
+  {
+    when: "Left in June",
+    name: "Jack",
+    note: "Designer and globetrotter. Bon voyage!",
+  },
+  {
+    when: "Left in October",
+    name: "Stef",
+    note: "Front-end engineer, musicals fan, proud Canadian.",
+  },
   {
     when: "Final show: December",
     name: "Joe",
