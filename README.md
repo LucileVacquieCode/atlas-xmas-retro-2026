@@ -80,7 +80,7 @@ Each card is an entry in the `slides` array in `src/story.tsx`:
     <>
       <Kicker>Client charts</Kicker>
       <Title delay={0.1}>TCE topped the charts…</Title>
-      <BarChart delay={0.2} bars={[{ label: 'TCE', value: 13, colour: 'cobalt' }]} />
+      <BarChart label="Production releases per client" delay={0.2} bars={[{ label: 'WPP', value: 318, colour: 'pink-deep' }]} />
     </>
   ),
 }

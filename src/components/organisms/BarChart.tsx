@@ -10,7 +10,7 @@ export interface Bar {
 
 interface BarChartProps extends RevealProps {
   bars: Bar[];
-  /** Accessible name of the chart, e.g. "BAU tracks per client". */
+  /** Accessible name of the chart, e.g. "Production releases per client". */
   label: string;
   /** Value of a full-width bar. Defaults to the largest value. */
   max?: number;

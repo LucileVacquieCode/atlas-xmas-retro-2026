@@ -1,5 +1,6 @@
-.chart { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 22px; }
-.row { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) 3ch; gap: 18px; align-items: center; }
+/* Rows share the chart's columns (subgrid), so the value column fits the widest number and every bar starts and ends in line. */
+.chart { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) auto; gap: 22px 18px; }
+.row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .label { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.125rem, 2vw, 1.75rem); }
 .track { height: clamp(40px, 6vh, 64px); background: rgba(17, 19, 38, .08); border-radius: 12px; overflow: hidden; }
 .fill { height: 100%; border-radius: 12px; transform-origin: left; }
@@ -9,7 +10,7 @@
 
 /* Phones: label and value share a line, the bar gets the full width underneath. */
 @media (max-width: 600px) {
-  .chart { gap: 18px; }
+  .chart { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track"; gap: 6px 12px; align-items: baseline; }
   .label { grid-area: label; }
   .value { grid-area: value; }

@@ -6,5 +6,5 @@
 .dark { color: var(--white); }
 .inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: auto; }
 .slide:focus-visible { box-shadow: inset 0 0 0 3px var(--white), inset 0 0 0 6px var(--ink); }
-/* Room to scroll the last line clear of the player controls, which wrap to two rows on phones. */
-@media (max-width: 600px) { .slide { padding-bottom: 140px; } }
+/* Room to scroll the last line well clear of the player controls (up to two rows, ~122px, on phones). */
+@media (max-width: 600px) { .slide { padding-top: 64px; padding-bottom: 220px; } }

@@ -207,10 +207,11 @@ export const slides: SlideConfig[] = [
         <Kicker>Our year in numbers</Kicker>
         <Title delay={0.1}>We kept the hits coming.</Title>
         <StatGrid
+          columns={3}
           stats={[
             { value: 3, label: "BAU clients on repeat" },
             {
-              value: 19,
+              value: 20,
               label: "BAU releases shipped or started",
               colour: "pink-deep",
             },
@@ -278,15 +279,20 @@ export const slides: SlideConfig[] = [
         />
         <div>
           <Kicker>Our top album</Kicker>
-          <Title delay={0.15}>WPP: 5 brands, one codebase.</Title>
+          <Title delay={0.15}>WPP: 6 brands, one codebase.</Title>
           <NumberedList
             delay={0.3}
             items={[
               "WPP Media",
               "EssenceMediacom",
-              "Choreograph",
-              "Wavemaker",
-              "Mindshare",
+              { label: "Choreograph", tag: "NEW" },
+              { label: "Wavemaker", tag: "NEW" },
+              { label: "Mindshare", tag: "NEW" },
+              {
+                label: "Conexance",
+                tag: "VERY NEW",
+                tagColour: "pink",
+              },
             ]}
           />
         </div>
@@ -327,26 +333,28 @@ export const slides: SlideConfig[] = [
   },
   {
     id: "charts",
-    label: "Client charts",
+    label: "Release charts",
     theme: "paper",
     content: (
       <>
-        <Kicker>Client charts</Kicker>
+        <Kicker>Release charts</Kicker>
         <Title delay={0.1}>
-          TCE topped the charts with 13 of our 19 BAU tracks.
+          WPP topped the charts with 318 of our 926 releases.
         </Title>
         <BarChart
-          label="BAU tracks per client"
+          label="Production releases per client or project"
           delay={0.2}
           bars={[
-            { label: "TCE", value: 13, colour: "cobalt" },
-            { label: "WPP", value: 4, colour: "pink-deep" },
-            { label: "Grainger", value: 2, colour: "tang-deep" },
+            { label: "WPP", value: 318, colour: "pink-deep" },
+            { label: "TYNY", value: 284, colour: "tang-deep" },
+            { label: "YT5K", value: 210, colour: "ink" },
+            { label: "TCE", value: 114, colour: "cobalt" },
           ]}
         />
         <Note delay={0.7}>
-          Counted as listed pieces of BAU work per client. The two headline
-          projects are up next.
+          Production deploys in this year’s Git history (merges to main, release
+          branches, tags). WPP and TCE: front end + Dato migrations. YT5K: front
+          end + back end.
         </Note>
       </>
     ),
@@ -533,7 +541,7 @@ export const slides: SlideConfig[] = [
           items={[
             { term: "Top artist", detail: "TCE" },
             { term: "Headliners", detail: "TYNY & YT5K" },
-            { term: "BAU tracks", detail: "19 across 3 clients" },
+            { term: "BAU tracks", detail: "20 across 3 clients" },
             { term: "New signings", detail: "Martin, Rebecca" },
             { term: "Farewell tour", detail: "AP, Jack, Stef, Joe" },
             {
