@@ -51,7 +51,7 @@ const farewells = [
   {
     when: "Left in October",
     name: "Stef",
-    note: "Front-end engineer, musicals fan, proud Canadian.",
+    note: "Front-end engineer, musicals and karaoke fan.",
   },
   {
     when: "Final show: December",
@@ -82,11 +82,7 @@ export const slides: SlideConfig[] = [
             2026
           </Accent>
         </Title>
-        <Lede delay={0.25}>
-          Our year, played back. People, projects, plot twists and one very nice
-          kitchen.
-        </Lede>
-        <Actions delay={0.4}>
+        <Actions delay={0.25}>
           <StartButton label="Press play">▶ Press play</StartButton>
           <Hint>or tap → to go at your own pace</Hint>
         </Actions>
@@ -126,7 +122,7 @@ export const slides: SlideConfig[] = [
         <Title delay={0.1}>Two fresh names joined the line-up.</Title>
         <CardGrid minColumn={260}>
           <InfoCard badge="Joined April 2026" title="Martin" delay={0.25}>
-            Joined Atlas in April and went straight into heavy rotation.
+            Joined Atlas in April and hit the ground running.
           </InfoCard>
           <InfoCard badge="Transfer from Fusion" title="Rebecca" delay={0.4}>
             Swapped teams and brought her greatest hits from Fusion with her.
@@ -253,13 +249,13 @@ export const slides: SlideConfig[] = [
         <TrackList
           delay={0.25}
           tracks={[
-            { title: "Site Switcher", note: "WIP" },
-            { title: "Verta", note: "New site" },
-            { title: "Ten Piccadilly", note: "New site" },
-            { title: "NZH", note: "New site" },
-            { title: "Land Of Feering", note: "New site" },
-            { title: "Easy of Luton", note: "New site" },
-            { title: "Glass House", note: "New site" },
+            { title: "Site Switcher", note: "Recording" },
+            { title: "Verta", note: "New release" },
+            { title: "Ten Piccadilly", note: "New release" },
+            { title: "NZH", note: "New release" },
+            { title: "Land Of Feering", note: "New release" },
+            { title: "Easy of Luton", note: "New release" },
+            { title: "Glass House", note: "New release" },
             { title: "Hero Variants", note: "inc. Workplaces" },
             { title: "Workplaces Master Template" },
             { title: "SEO Improvements" },
@@ -297,12 +293,12 @@ export const slides: SlideConfig[] = [
             items={[
               "WPP Media",
               "EssenceMediacom",
-              { label: "Choreograph", tag: "NEW" },
-              { label: "Wavemaker", tag: "NEW" },
-              { label: "Mindshare", tag: "NEW" },
+              { label: "Choreograph", tag: "NEW RELEASE" },
+              { label: "Wavemaker", tag: "NEW RELEASE" },
+              { label: "Mindshare", tag: "NEW RELEASE" },
               {
                 label: "Conexance",
-                tag: "VERY NEW",
+                tag: "RECORDING",
                 tagColour: "pink",
               },
             ]}

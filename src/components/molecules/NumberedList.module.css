@@ -5,5 +5,7 @@
   font-size: clamp(1.375rem, min(2.6vw, 3.4vh), 2.375rem);
 }
 .list li::before { content: counter(t); font-size: max(.6em, 1rem); width: 1.4ch; }
-.label { flex: 1; min-width: 0; }
-.tag { align-self: center; flex-shrink: 0; font-family: var(--font-text); letter-spacing: .04em; }
+/* The name never shrinks below its own width: on narrow screens the tag drops underneath instead of squeezing it. */
+.list li { flex-wrap: wrap; row-gap: 6px; }
+.label { flex: 1 0 auto; max-width: calc(100% - 1.4ch - 20px); }
+.tag { align-self: center; margin-left: auto; flex-shrink: 0; font-family: var(--font-text); letter-spacing: .04em; }

@@ -1,9 +1,11 @@
-.card { background: var(--white); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.card { background: var(--white); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
 .name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
-.to { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.pin { width: 56px; height: 56px; flex: none; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; }
-.pin::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--white); }
-.city { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1; }
+.to { --pin: clamp(36px, 12cqi, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pin { width: var(--pin); height: var(--pin); flex: none; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; }
+.pin::after { content: ""; width: 36%; height: 36%; border-radius: 50%; background: var(--white); }
+/* Sized to the card, not the window, so a long name like "Cambridge" stays on the pin's line.
+   Space left after the pin and gap, divided by ~7.5: how many font-sizes wide a 9-letter name is in the display font. */
+.city { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.375rem, calc((100cqi - var(--pin) - 16px) / 7.5), 4rem); line-height: 1; min-width: 0; }
 .card p { color: var(--muted-on-light); }
 
 /* Rendered as <h3>: undo the global heading styles. */
